@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;700&family=Outfit:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+:root {
+  --font-serif: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+  --font-Outfit: "Outfit", sans-serif;
+  --breakpoint-mobile: 425px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 100%;
+  height: 100%;
+}
+div#root {
+  width: 100%;
+  height: 100vh;
+  background: #ffffff;
+}
