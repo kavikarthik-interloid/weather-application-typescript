@@ -30,7 +30,7 @@ interface Forecastday {
   hour: [Hour];
 }
 
-interface Hour {
+export interface Hour {
   condition: Condition;
   temp_c: number;
 }

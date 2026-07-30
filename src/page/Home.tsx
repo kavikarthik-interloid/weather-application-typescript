@@ -9,10 +9,18 @@ import type { Data } from "../types/interface";
 const Home = () => {
   const [data, setData] = useState<Data | undefined>();
   const [search, setSearch] = useState<string>("");
+  const [error, setError] = useState("");
 
   const fetchData = async () => {
-    const response = await getData("gobi");
-    setData(response);
+    try {
+      const response = await getData("gobi");
+      setData(response);
+      return response;
+    } catch (error) {
+      console.error("Error fetching data:", error);
+      setError("Failed to load weather data.");
+      throw error;
+    }
   };
 
   useEffect(() => {
@@ -21,15 +29,30 @@ const Home = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const input = await getData(search);
-    setData(input);
+    setError("");
+
+    try {
+      const searchData = await getData(search);
+      if (searchData.error) {
+        setError(searchData.error.message);
+        return;
+      }
+      setData(searchData);
+    } catch (error) {
+      console.log("error", error);
+      setError("City not found. Please try again.");
+    }
   };
-  if (!data) {
-    return null;
-  }
+
   const weatherImage = conditionImages[data?.current?.condition?.text ?? ""];
   return (
     <>
+      {error && (
+        <div className="absolute right-2 top-20 z-50 rounded-2xl border border-red-400/40 bg-red-500/30 backdrop-blur-2xl px-4 py-2 text-white text-center shadow-2xl animate-[toast_0.5s_ease-out]">
+          <h3 className="font-bold text-xl mb-2">Error</h3>
+          <p>{error}</p>
+        </div>
+      )}
       <div
         className="min-h-screen"
         style={{
@@ -38,7 +61,7 @@ const Home = () => {
           backgroundPosition: "center",
         }}
       >
-        <div className="min-h-screen bg-black/20 backdrop-blur-[2px] border border-white/20 shadow-2xl">
+        <div className="min-h-screen bg-black/20 backdrop-blur-[2px] border border-white/20 shadow-2xl relative">
           <Header setSearch={setSearch} handleSubmit={handleSubmit} />
           <HeroSection data={data} />
           <HourlyForecast data={data} />

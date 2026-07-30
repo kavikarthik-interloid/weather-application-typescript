@@ -28,7 +28,7 @@ const Header = ({ setSearch, handleSubmit }: HeaderProps) => {
             className="flex items-center gap-2 cursor-pointer bg-[#DCEBFA] w-fit px-4 rounded-r-2xl shadow-md sm:text-lg backdrop-blur-sm border border-white/20"
             type="submit"
           >
-            <BsSearch /> Search{" "}
+            <BsSearch /> Search
           </button>
         </form>
       </div>

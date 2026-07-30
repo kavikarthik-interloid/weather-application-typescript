@@ -1,20 +1,17 @@
+import { BASE_URL, DEFAULT_HEADERS, END_POINTS } from "../api/config";
+
 export const getData = async (name: string) => {
   try {
     const response = await fetch(
-      `https://api.weatherapi.com/v1/current.json?q=${name}&key=23766dd7a0624a318ee73707262107%20`,
+      `${BASE_URL}/current.json?${END_POINTS(name)}`,
       {
         method: "GET",
-        headers: {
-          "content-type": "application/json",
-          Accept: "application/json",
-        },
+        headers: DEFAULT_HEADERS,
       },
     );
     const listData = await response.json();
-    if (!response.ok) {
-      return {
-        message: "failed to get Data",
-      };
+    if (!response) {
+      throw new Error("Failed to fetch weather data");
     }
     return listData;
   } catch (error) {
@@ -25,22 +22,17 @@ export const getData = async (name: string) => {
 export const searchData = async (name: string) => {
   try {
     const response = await fetch(
-      `https://api.weatherapi.com/v1/search.json?q=${name}&key=23766dd7a0624a318ee73707262107%20`,
+      `${BASE_URL}/search.json?${END_POINTS(name)}`,
       {
         method: "GET",
-        headers: {
-          "content-type": "application/json",
-          Accept: "application/json",
-        },
+        headers: DEFAULT_HEADERS,
       },
     );
-    const listData = await response.json();
     if (!response.ok) {
-      return {
-        message: "failed to get Data",
-      };
+      throw new Error("Failed to search weather data");
     }
-    return listData;
+    const searchResponse = await response.json();
+    return searchResponse;
   } catch (error) {
     console.log(error, "error");
   }
@@ -49,20 +41,17 @@ export const searchData = async (name: string) => {
 export const hourlyForecast = async (name: string) => {
   try {
     const response = await fetch(
-      `https://api.weatherapi.com/v1/forecast.json?q=${name}&days=1&key=23766dd7a0624a318ee73707262107%20`,
+      `${BASE_URL}/forecast.json?${END_POINTS(name)}&days=1`,
       {
         method: "GET",
-        headers: {
-          "content-type": "application/json",
-          Accept: "application/json",
-        },
+        headers: DEFAULT_HEADERS,
       },
     );
-    const forecastData = await response.json();
+    const forecastResponse = await response.json();
     if (!response.ok) {
-      return response;
+      throw new Error("Failed to fetch hourlyForecast weather data");
     }
-    return forecastData;
+    return forecastResponse;
   } catch (error) {
     console.log(error, "error");
   }
